@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<div class="header">TO DO</div>
+
+<div class="container">
+
+  <button id="addTaskBtn" class="btn-add">+ Add Task</button>
+
+  <div id="tasks" class="tasks"></div>
+</div>
+
+<!-- ADD / EDIT MODAL -->
+<div id="taskModal" class="modal hidden">
+  <div class="modal-content">
+
+    <textarea id="modalText" class="modal-text" placeholder="Task..."></textarea>
+
+    <input type="range" min="1" max="5" value="3" id="modalPriority" class="modal-priority"/>
+
+    <div class="modal-actions">
+         <button id="closeModalBtn" class="btn-cancel">Cancel</button>
+      <button id="saveTaskBtn" class="btn-save">Save</button>
+   
+    </div>
+
+  </div>
+</div>
+
+<script src="renderer.js"></script>
+</body>
+</html>

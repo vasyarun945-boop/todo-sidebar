@@ -1,0 +1,260 @@
+/* ---------- BASE ---------- */
+body {
+  margin: 0;
+  font-family: sans-serif;
+
+  background: linear-gradient(
+    135deg,
+    #6A7483,
+    #20242B
+  );
+
+  min-height: 100vh;
+}
+
+.header {
+  -webkit-app-region: drag;
+  height: 30px;
+  background: #b5c6e0;
+  display: flex;
+  align-items: center;
+  padding-left: 10px;
+  font-weight: bold;
+  text-align: center;
+  background: rgba(255,255,255,0.04);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  color: #e6e9ee;
+}
+
+.container {
+  padding: 10px;
+}
+
+/* ---------- ADD BUTTON ---------- */
+.btn-add {
+  width: 100%;
+  margin-bottom: 8px;
+  cursor: pointer;
+  border-radius: 6px;
+   background:  rgba(158,158,158,0.06);
+   color: #e6e9ee;
+}
+
+/* ---------- TASK ---------- */
+.task {
+ 
+  backdrop-filter: blur(6px);
+  padding: 8px;
+  margin-bottom: 8px;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+   background: #2b3037;
+  border: 1px solid #3a4048;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+
+  /* animation */
+  animation: fadeIn 0.4s ease;
+}
+.task-text {
+  color: #e6e9ee;
+}
+/* priority border (sticky color) */
+.task.p1 {
+  border-left: 4px solid #9e9e9e;
+  background: linear-gradient(
+    90deg,
+    rgba(158,158,158,0.06),
+    rgba(158,158,158,0.02)
+  );
+}
+
+.task.p2 {
+  border-left: 4px solid #607d8b;
+  background: linear-gradient(
+    90deg,
+    rgba(96,125,139,0.06),
+    rgba(96,125,139,0.02)
+  );
+}
+
+.task.p3 {
+  border-left: 4px solid #2196f3;
+  background: linear-gradient(
+    90deg,
+    rgba(33,150,243,0.06),
+    rgba(33,150,243,0.02)
+  );
+}
+
+.task.p4 {
+  border-left: 4px solid #ff9800;
+  background: linear-gradient(
+    90deg,
+    rgba(255,152,0,0.06),
+    rgba(255,152,0,0.02)
+  );
+}
+
+.task.p5 {
+  border-left: 4px solid #f44336;
+  background: linear-gradient(
+    90deg,
+    rgba(244,67,54,0.06),
+    rgba(244,67,54,0.02)
+  );
+}
+
+
+.task.active {
+  /* fallback если класс приоритета не применился */
+ 
+}
+
+.task.completed {
+  border-left: 4px solid #999;
+  opacity: 0.6;
+}
+
+.task.completed .task-text {
+  text-decoration: line-through;
+}
+
+/* ---------- LAYOUT (ORIGINAL RESTORED) ---------- */
+.task-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.task-left {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+}
+
+.task-text {
+  margin-left: 8px;
+  flex: 1;
+  max-width: 70%;
+
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+/* clickable links */
+.task-text a {
+  color: #1976d2;
+  text-decoration: underline;
+}
+
+/* bottom row under text */
+.task-bottom {
+  display: flex;
+  justify-content: space-between;
+  margin-left: 28px;
+  margin-top: 4px;
+  font-size: 10px;
+  opacity: 0.7;
+}
+
+.priority {
+  font-size: 10px;
+}
+
+.task-date {
+  font-size: 10px;
+}
+
+/* ---------- ACTIONS ---------- */
+.task-actions {
+  display: flex;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+/* icon buttons */
+.icon-btn {
+  background: none;
+  border: none;
+  padding: 4px;
+  opacity: 0.6;
+  cursor: pointer;
+}
+
+.icon-btn:hover {
+  opacity: 1;
+}
+
+/* ---------- BUTTON ---------- */
+button {
+  cursor: pointer;
+}
+
+/* ---------- MODAL ---------- */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.3);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition: opacity 0.15s ease;
+}
+
+.modal.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.modal-content {
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  width: 90%;
+}
+
+.modal-text {
+  width: 100%;
+  height: 60px;
+  resize: none;
+  margin-bottom: 10px;
+}
+
+/* slider */
+.modal-priority {
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+/* dynamic slider color */
+.modal-priority.p1::-webkit-slider-thumb { background: #9e9e9e; }
+.modal-priority.p2::-webkit-slider-thumb { background: #607d8b; }
+.modal-priority.p3::-webkit-slider-thumb { background: #2196f3; }
+.modal-priority.p4::-webkit-slider-thumb { background: #ff9800; }
+.modal-priority.p5::-webkit-slider-thumb { background: #f44336; }
+
+/* ---------- MODAL ACTIONS ---------- */
+.modal-actions {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* ---------- ANIMATION ---------- */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
